@@ -862,6 +862,70 @@
   
 .mobile-nav{padding:calc(var(--header-height,100px) + 20px) 1rem 24px;gap:clamp(.7rem,3vh,1.5rem);overflow-y:auto}.mobile-nav a{font-size:clamp(1.5rem,4.5vh,2.5rem);flex-shrink:0}@media(max-height:520px){.mobile-nav{justify-content:flex-start}}
 .home-photo-caption{position:absolute;bottom:0;left:0;right:0;padding:.5rem .7rem;background:rgba(255,255,255,.94);color:var(--espresso);font-size:.8rem;line-height:1.35;pointer-events:none}.selected-rooms a{position:relative}</style>
+<style>
+  .christmas .hero-left {
+    background: radial-gradient(ellipse at 92% 10%, #345345, transparent 65%), #172e26;
+  }
+  .holiday-greeting { display: none; }
+  .christmas .holiday-greeting {
+    display: flex; align-items: center; flex-wrap: wrap; gap: .55rem 1rem;
+    color: #ffe2a8; font: italic 600 clamp(1.45rem, 3vw, 2.45rem)/1.15 Georgia, serif;
+    margin: 0 0 1.65rem; width: fit-content; padding: 0 0 .65rem;
+    border-bottom: 1px solid #d5ae6a;
+  }
+  .holiday-greeting span { font-style: normal; letter-spacing: .13em; }
+  .christmas .hero h1, .christmas .hero-actions .btn-ghost { color: #fff9ee; }
+  .christmas .hero-desc { color: #eee5d8; }
+  .christmas .hero-eyebrow { color: #ecd1a0; }
+  .christmas .hero-actions .btn-primary { background: #e6c286; color: #192e26; }
+  .christmas .hero-actions .btn-primary:hover { background: #f6d79e; }
+  .christmas .hero-eyebrow::after {
+    content: '✦  ✧  ✦'; color: #94723d; display: inline-block; margin-inline-start: .7rem;
+    font-size: .85em; letter-spacing: .14em;
+  }
+  .holiday-ornaments { display: none; }
+  .christmas .hero-img { position: relative; }
+  .christmas .holiday-ornaments {
+    display: flex; position: absolute; z-index: 1; inset: clamp(5rem, 9vw, 8rem) auto auto clamp(1rem, 4vw, 3rem);
+    align-items: flex-start; gap: clamp(.55rem, 2vw, 1.65rem); pointer-events: none;
+  }
+  .service-heading { display: contents; }
+  .christmas .service-heading { display: flex; align-items: flex-start; flex-wrap: wrap; column-gap: clamp(1rem, 3vw, 2.75rem); }
+  .christmas .service-heading .holiday-ornaments { position: static; gap: .75rem; }
+  .service-heading .holiday-ornaments i { --drop: .55rem; --size: 1.65rem; }
+  .service-heading .holiday-ornaments i:nth-child(2) { --drop: 1.15rem; --size: 2rem; }
+  .service-heading .holiday-ornaments i:nth-child(3) { --drop: .3rem; --size: 1.35rem; }
+  .holiday-ornaments i {
+    --drop: 3.2rem; --size: 1.9rem;
+    display: grid; place-items: center; position: relative; width: var(--size); height: var(--size);
+    margin-top: var(--drop); border-radius: 50%; border: 1px solid #fff3cc90;
+    background: radial-gradient(circle at 35% 25%, #f6df9e, #b8904d 58%, #765733);
+    color: #fff4d8; font: normal 1rem Georgia, serif; box-shadow: 0 2px 12px #160f0c55;
+  }
+  .holiday-ornaments i::before {
+    content: ''; position: absolute; height: var(--drop); width: 1px;
+    background: #e4c898; bottom: 100%; left: 50%;
+  }
+  .holiday-ornaments i:nth-child(2) {
+    --drop: 5rem; --size: 2.45rem;
+    background: radial-gradient(circle at 35% 25%, #78947b, #31523e 58%, #182c21);
+  }
+  .holiday-ornaments i:nth-child(3) { --drop: 2rem; --size: 1.55rem; }
+  .christmas :is(#leistungen, #galerie-vorschau, #team) > .container > .label::before {
+    content: '✦'; color: #9e7940; margin-inline-end: .55rem;
+  }
+  .christmas .intro-strip {
+    background: linear-gradient(90deg, #162e26, #254337 50%, #162e26);
+    border-block: 1px solid #b89a6266;
+  }
+  .christmas .intro-strip .intro-stat-num { color: #edcc91; }
+  .christmas .intro-strip .intro-stat-label { color: #f4ede0; }
+  @media (max-width: 600px) {
+  .holiday-ornaments i { --drop: 2rem; --size: 1.4rem; }
+    .holiday-ornaments i:nth-child(2) { --drop: 3.4rem; --size: 1.85rem; }
+    .holiday-ornaments i:nth-child(3) { --drop: 1.25rem; --size: 1.2rem; }
+  }
+</style>
 </head>
 <body>
 
@@ -906,7 +970,7 @@
 
 <!-- HERO -->
 <section class="hero" aria-label="Willkommen">
-  <div class="hero-left">
+  <div class="hero-left"><p class="holiday-greeting"><span aria-hidden="true">✦ ❋ ✦</span> Eine schöne Weihnachtszeit!</p>
     <div class="hero-eyebrow" aria-hidden="true">Tischlerei Auer · Seit 1997</div>
     <h1>Holz kann mehr. Wir zeigen wie.</h1>
     <p class="hero-desc">Wir verbinden traditionelles Handwerk mit modernem Design — von Einzelstücken bis zur kompletten Raumausstattung. Individuell, dauerhaft und mit Leidenschaft gefertigt.</p>
@@ -920,7 +984,7 @@
     </div>
   </div>
   <div class="hero-right" aria-hidden="true">
-    <div class="hero-img" style="background:none;">
+    <div class="hero-img" style="background:none;"><div class="holiday-ornaments" aria-hidden="true"><i>✧</i><i>✦</i><i>✧</i></div>
       <img src="bilder/praesentation-2026-10-05/werkstatt-altholz-640.webp" srcset="bilder/praesentation-2026-10-05/werkstatt-altholz-320.webp 320w, bilder/praesentation-2026-10-05/werkstatt-altholz-640.webp 640w, bilder/praesentation-2026-10-05/werkstatt-altholz-960.webp 960w, bilder/praesentation-2026-10-05/werkstatt-altholz-1920.webp 1536w" sizes="(max-width:768px) 100vw, 60vw" width="640" height="427" alt="Altholzbretter in unserer Werkstatt" loading="eager" decoding="async" fetchpriority="high" style="width:100%;height:100%;object-fit:cover;display:block;">
     </div>
   </div>
@@ -974,7 +1038,7 @@
 <section class="section services" id="leistungen" aria-labelledby="services-title">
   <div class="container">
     <span class="label">Leistungen</span>
-    <h2 id="services-title" style="color:var(--cream); font-size:clamp(2rem,3.5vw,3rem); margin-bottom:.75rem;">Was wir für Sie schaffen.</h2>
+    <div class="service-heading"><h2 id="services-title" style="color:var(--cream); font-size:clamp(2rem,3.5vw,3rem); margin-bottom:.75rem;">Was wir für Sie schaffen.</h2><div class="holiday-ornaments" aria-hidden="true"><i>✧</i><i>✦</i><i>✧</i></div></div>
     <p class="services-intro">Von der Planung bis zur Montage — alles aus einer Hand. Wir beraten Sie gerne und erstellen ein unverbindliches Angebot.</p>
     <div class="services-grid">
 
@@ -1164,6 +1228,28 @@
     <span class="label">Unser Team</span>
     <h2 id="team-title">Die Menschen hinter dem Holz.</h2>
     <p class="team-intro">Erfahrene Handwerker, leidenschaftliche Gestalter — unser Team bringt jahrzehntelange Expertise und echte Freude am Handwerk in jedes Projekt.</p>
+    <figure id="weihnachtskarte" hidden style="margin:2rem auto 0;max-width:1000px;">
+      <img src="/bilder/aktuell/weihnachtskarte-2026.png" width="1600" height="1000" style="display:block;width:100%;height:auto;border-radius:8px;" alt="Danke für Ihr Vertrauen im Jahr 2026! Ihr Team der Tischlerei Auer: Günter, Daniel, Olga und Rudolf.">
+    </figure>
+    <script>
+      (() => {
+        const card = document.getElementById('weihnachtskarte');
+        const team = card.parentElement;
+        const cutoff = Date.parse('2026-12-25T00:00:00+01:00');
+
+        function refreshTeam() {
+          const now = Date.now();
+          const showCard = now < cutoff;
+          const grid = team.querySelector('.team-grid');
+          if (grid) grid.style.display = showCard ? 'none' : '';
+          card.hidden = !showCard;
+          document.documentElement.classList.toggle('christmas', showCard);
+        }
+        document.addEventListener('DOMContentLoaded', refreshTeam);
+        window.addEventListener('pageshow', refreshTeam);
+        setInterval(refreshTeam, 1000);
+      })();
+    </script>
     <div class="team-grid">
 
       <div class="team-card fade-up">
